@@ -1,76 +1,340 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Регистрация | Food Delivery</title>
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Register | Food Delivery App</title>
+
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #080b12;
+      --card: #111827;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-dark: #16a34a;
+      --border: rgba(148, 163, 184, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background:
+        radial-gradient(circle at top left, rgba(34, 197, 94, 0.18), transparent 34%),
+        radial-gradient(circle at top right, rgba(249, 115, 22, 0.14), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .auth-page {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px;
+    }
+
+    .auth-grid {
+      width: min(1120px, 100%);
+      display: grid;
+      grid-template-columns: 1fr 460px;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-card,
+    .form-card {
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.96), rgba(2, 6, 23, 0.96));
+      border-radius: 30px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.4);
+    }
+
+    .hero-card {
+      padding: 44px;
+      min-height: 560px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .form-card {
+      padding: 30px;
+    }
+
+    .badge-soft {
+      display: inline-flex;
+      width: fit-content;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      background: rgba(34, 197, 94, 0.1);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 18px 0 16px;
+      font-size: clamp(42px, 6vw, 74px);
+      line-height: 0.95;
+      letter-spacing: -0.06em;
+      font-weight: 900;
+    }
+
+    .subtitle {
+      color: #cbd5e1;
+      font-size: 17px;
+      line-height: 1.7;
+      max-width: 620px;
+    }
+
+    .feature-list {
+      margin-top: 28px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .feature-item {
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.72);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .feature-item strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .feature-item span {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .form-title {
+      margin: 16px 0 8px;
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+    }
+
+    .form-text {
+      margin-bottom: 24px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .form-label {
+      color: #e2e8f0;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .form-control,
+    .form-select {
+      min-height: 50px;
+      border: 1px solid var(--border);
+      background-color: rgba(15, 23, 42, 0.8);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 12px 15px;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      background-color: rgba(15, 23, 42, 0.94);
+      color: var(--text);
+      border-color: rgba(34, 197, 94, 0.6);
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.1);
+    }
+
+    .form-control::placeholder {
+      color: #64748b;
+    }
+
+    .form-select option {
+      color: #020617;
+    }
+
+    .btn-main {
+      min-height: 50px;
+      border: none;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #020617;
+      font-weight: 900;
+      box-shadow: 0 18px 42px rgba(34, 197, 94, 0.22);
+    }
+
+    .btn-main:hover {
+      background: var(--accent-dark);
+      color: #020617;
+    }
+
+    .link-row {
+      margin-top: 18px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .link-row a {
+      color: var(--accent);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    @media (max-width: 900px) {
+      .auth-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card {
+        min-height: auto;
+      }
+    }
+  </style>
 </head>
-<body class="bg-light">
-  <div class="container mt-5" style="max-width: 500px;">
-    <div class="card shadow">
-      <div class="card-body">
-        <h3 class="mb-4 text-center">🍽 Регистрация</h3>
+
+<body>
+  <main class="auth-page">
+    <section class="auth-grid">
+      <div class="hero-card">
+        <div class="badge-soft">Create account</div>
+
+        <h1>Start your delivery flow</h1>
+
+        <p class="subtitle">
+          Register as a client or courier and test the order flow, cart logic,
+          courier status updates and role-based access in a Go/Fiber project.
+        </p>
+
+        <div class="feature-list">
+          <div class="feature-item">
+            <strong>Client flow</strong>
+            <span>Browse food, add items to cart and create orders.</span>
+          </div>
+
+          <div class="feature-item">
+            <strong>Courier flow</strong>
+            <span>View assigned orders and update delivery status.</span>
+          </div>
+
+          <div class="feature-item">
+            <strong>Admin flow</strong>
+            <span>Manage categories, food items and system content.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="badge-soft">Registration</div>
+
+        <h2 class="form-title">Create account</h2>
+
+        <p class="form-text">
+          Fill in your account details to continue.
+        </p>
 
         <form action="/auth/register" method="POST" class="needs-validation" novalidate>
-          <!-- CSRF защита (если нужно в будущем) -->
-          <!-- <input type="hidden" name="_csrf" value="..." /> -->
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">First name</label>
+              <input
+                type="text"
+                name="first_name"
+                class="form-control"
+                placeholder="John"
+                required
+              >
+              <div class="invalid-feedback">Please enter your first name.</div>
+            </div>
 
-          <div class="mb-3">
-            <label class="form-label">Имя</label>
-            <input type="text" name="first_name" class="form-control" required>
-            <div class="invalid-feedback">Введите имя</div>
+            <div class="col-md-6">
+              <label class="form-label">Last name</label>
+              <input
+                type="text"
+                name="last_name"
+                class="form-control"
+                placeholder="Smith"
+                required
+              >
+              <div class="invalid-feedback">Please enter your last name.</div>
+            </div>
           </div>
 
-          <div class="mb-3">
-            <label class="form-label">Фамилия</label>
-            <input type="text" name="last_name" class="form-control" required>
-            <div class="invalid-feedback">Введите фамилию</div>
-          </div>
-
-          <div class="mb-3">
+          <div class="mt-3">
             <label class="form-label">Email</label>
-            <input type="email" name="email" class="form-control" autocomplete="off" required>
-            <div class="invalid-feedback">Введите корректный email</div>
+            <input
+              type="email"
+              name="email"
+              class="form-control"
+              placeholder="email@example.com"
+              autocomplete="off"
+              required
+            >
+            <div class="invalid-feedback">Please enter a valid email.</div>
           </div>
 
-          <div class="mb-3">
-            <label class="form-label">Пароль</label>
-            <input type="password" name="password" class="form-control" autocomplete="off" required minlength="6">
-            <div class="invalid-feedback">Пароль должен быть минимум 6 символов</div>
+          <div class="mt-3">
+            <label class="form-label">Password</label>
+            <input
+              type="password"
+              name="password"
+              class="form-control"
+              placeholder="At least 6 characters"
+              autocomplete="off"
+              required
+              minlength="6"
+            >
+            <div class="invalid-feedback">Password must contain at least 6 characters.</div>
           </div>
 
-          <div class="mb-3">
-            <label class="form-label">Роль</label>
+          <div class="mt-3 mb-4">
+            <label class="form-label">Role</label>
             <select name="role" class="form-select" required>
-              <option value="">Выберите роль</option>
-              <option value="user">Пользователь</option>
-              <option value="courier">Курьер</option>
+              <option value="">Choose role</option>
+              <option value="user">Client</option>
+              <option value="courier">Courier</option>
             </select>
-            <div class="invalid-feedback">Выберите роль</div>
+            <div class="invalid-feedback">Please choose a role.</div>
           </div>
 
           <div class="d-grid">
-            <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+            <button type="submit" class="btn btn-main">Create account</button>
           </div>
         </form>
 
-        <p class="mt-3 text-center">
-          Уже есть аккаунт? <a href="/auth/login">Войти</a>
+        <p class="link-row">
+          Already have an account?
+          <a href="/auth/login">Sign in</a>
         </p>
       </div>
-    </div>
-  </div>
+    </section>
+  </main>
 
   <script>
     (() => {
       const forms = document.querySelectorAll('.needs-validation');
-      Array.from(forms).forEach(form => {
-        form.addEventListener('submit', event => {
+
+      Array.from(forms).forEach((form) => {
+        form.addEventListener('submit', (event) => {
           if (!form.checkValidity()) {
             event.preventDefault();
             event.stopPropagation();
           }
+
           form.classList.add('was-validated');
         }, false);
       });

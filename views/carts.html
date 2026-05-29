@@ -2,47 +2,73 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>🛒 Моя корзина</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cart | Food Delivery App</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/static/app.css" rel="stylesheet">
 </head>
-<body class="bg-light">
-  <div class="container my-5">
-    <h1 class="mb-4">🛍 Корзина</h1>
+<body>
+  <main class="app-shell">
+    <nav class="app-nav">
+      <div class="brand">
+        <strong>Your Cart</strong>
+        <span>Review items before checkout</span>
+      </div>
+      <div class="nav-links">
+        <a href="/foods/view">Foods</a>
+        <a href="/orders/view">Orders</a>
+        <a href="/categories/view">Categories</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="badge-soft">Cart</div>
+      <h1>Order basket</h1>
+      <p class="muted mb-0">Check selected food items and create an order.</p>
+    </section>
 
     {{ if not .Items }}
-      <div class="alert alert-warning">Корзина пуста</div>
+      <div class="empty-state">
+        Your cart is empty. Open the food menu and add something tasty.
+        <div class="mt-3">
+          <a href="/foods/view" class="btn btn-main">Open menu</a>
+        </div>
+      </div>
     {{ else }}
-      <table class="table table-bordered bg-white">
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>ID еды</th>
-            <th>Количество</th>
-            <th>Удалить</th>
-          </tr>
-        </thead>
-        <tbody>
-          {{ range $index, $item := .Items }}
-          <tr>
-            <td>{{ add $index 1 }}</td>
-            <td>{{ $item.FoodID.Hex }}</td>
-            <td>{{ $item.Quantity }}</td>
-            <td>
-              <form action="/cart/remove" method="post">
-                <input type="hidden" name="id" value="{{ $item.ID.Hex }}">
-                <button class="btn btn-sm btn-danger">🗑️</button>
-              </form>
-            </td>
-          </tr>
-          {{ end }}
-        </tbody>
-      </table>
+      <section class="card-dark p-4">
+        <div class="table-responsive">
+          <table class="table table-dark-custom align-middle mb-0">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Food ID</th>
+                <th>Quantity</th>
+                <th class="text-end">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {{ range $index, $item := .Items }}
+              <tr>
+                <td>{{ add $index 1 }}</td>
+                <td><code>{{ $item.FoodID.Hex }}</code></td>
+                <td><strong>{{ $item.Quantity }}</strong></td>
+                <td class="text-end">
+                  <form action="/cart/remove" method="post">
+                    <input type="hidden" name="id" value="{{ $item.ID.Hex }}">
+                    <button class="btn btn-danger-soft">Remove</button>
+                  </form>
+                </td>
+              </tr>
+              {{ end }}
+            </tbody>
+          </table>
+        </div>
 
-      <!-- Оформить заказ -->
-      <form action="/cart/checkout" method="post" class="text-end">
-        <button class="btn btn-success">✅ Оформить заказ</button>
-      </form>
+        <form action="/cart/checkout" method="post" class="text-end mt-4">
+          <button class="btn btn-main">Checkout order</button>
+        </form>
+      </section>
     {{ end }}
-  </div>
+  </main>
 </body>
 </html>

@@ -37,6 +37,7 @@ func main() {
 	app := fiber.New(fiber.Config{
 		Views: engine,
 	})
+	app.Static("/static", "./static")
 
 	routes.AuthRoutes(app)
 	routes.CategoryRoutes(app)
