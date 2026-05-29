@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Categories</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body class="bg-light">
+  <div class="container mt-5">
+    <h1 class="mb-4">📁 Categories</h1>
+
+    <!-- Добавление новой категории -->
+    <form action="/categories" method="post" class="d-flex gap-2 mb-4">
+      <input type="text" name="title" class="form-control" placeholder="New category name..." required />
+      <button class="btn btn-primary">➕ Add</button>
+    </form>
+
+    <!-- Таблица категорий -->
+    <table class="table table-bordered bg-white">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Название</th>
+          <th>Действия</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{ range $index, $cat := .Categories }}
+        <tr>
+          <td>{{ add $index 1 }}</td>
+          <td>{{ $cat.Title }}</td>
+          <td>
+            <form action="/categories/{{ $cat.ID.Hex }}" method="post" style="display:inline">
+              <input type="hidden" name="_method" value="DELETE">
+              <button class="btn btn-sm btn-danger">🗑️</button>
+            </form>
+          </td>
+        </tr>
+        {{ end }}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
